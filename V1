@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Pre-Show Production Checklist — West Point Band</title>
+
+<style>
+
+  :root {
+
+    --navy: #1F3864;
+
+    --ltblue: #D9E2F3;
+
+    --grey: #EDEDED;
+
+    --yellow: #FFF200;
+
+    --ok: #2E7D32;
+
+    --warn: #B45309;
+
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+
+    font-family: -apple-system, "Segoe UI", Arial, sans-serif;
+
+    margin: 0;
+
+    padding: 24px;
+
+    background: #f4f5f7;
+
+    color: #222;
+
+  }
+
+  .sheet {
+
+    max-width: 980px;
+
+    margin: 0 auto;
+
+    background: #fff;
+
+    border: 1px solid #ccc;
+
+    border-radius: 6px;
+
+    padding: 28px 32px;
+
+  }
+
+  h1 {
+
+    color: var(--navy);
+
+    font-size: 24px;
+
+    margin: 0 0 4px;
+
+  }
+
+  .subtitle {
+
+    color: #666;
+
+    font-size: 13px;
+
+    margin-bottom: 20px;
+
+  }
+
+  h2 {
+
+    color: var(--navy);
+
+    font-size: 17px;
+
+    border-bottom: 2px solid var(--navy);
+
+    padding-bottom: 4px;
+
+    margin-top: 32px;
+
+    margin-bottom: 12px;
+
+  }
+
+  .controls {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 20px;
+
+    align-items: flex-end;
+
+    background: var(--grey);
+
+    padding: 16px 18px;
+
+    border-radius: 6px;
+
+    margin-bottom: 8px;
+
+  }
+
+  .field label {
+
+    display: block;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    color: #444;
+
+    margin-bottom: 4px;
+
+    text-transform: uppercase;
+
+    letter-spacing: .03em;
+
+  }
+
+  .field input, .field select {
+
+    font-size: 15px;
+
+    padding: 7px 9px;
+
+    border: 1px solid #bbb;
+
+    border-radius: 4px;
+
+    min-width: 160px;
+
+  }
+
+  .location-note {
+
+    font-size: 13px;
+
+    color: var(--warn);
+
+    font-weight: 600;
+
+    margin-top: 6px;
+
+  }
+
+  table {
+
+    border-collapse: collapse;
+
+    width: 100%;
+
+    margin-bottom: 10px;
+
+  }
+
+  th, td {
+
+    border: 1px solid #999;
+
+    padding: 6px 10px;
+
+    font-size: 14px;
+
+    text-align: left;
+
+    vertical-align: middle;
+
+  }
+
+  th {
+
+    background: var(--navy);
+
+    color: #fff;
+
+    font-size: 12px;
+
+    text-transform: uppercase;
+
+    letter-spacing: .02em;
+
+  }
+
+  .equip-th {
+
+    background: var(--yellow);
+
+    color: #000;
+
+    font-weight: 700;
+
+    text-align: center;
+
+    font-size: 15px;
+
+  }
+
+  tr:nth-child(even) td { background: #fafafa; }
+
+  .num-col { width: 32px; text-align: center; color: #666; }
+
+  .chk-col { width: 34px; text-align: center; }
+
+  .chk-col input { transform: scale(1.3); cursor: pointer; }
+
+  .timeline-table td.time { font-weight: 700; color: var(--navy); font-size: 16px; white-space: nowrap; }
+
+  .timeline-table input.offset {
+
+    width: 56px;
+
+    text-align: center;
+
+    border: 1px solid #bbb;
+
+    border-radius: 3px;
+
+    padding: 3px;
+
+    font-size: 13px;
+
+  }
+
+  .note {
+
+    font-size: 12.5px;
+
+    color: #777;
+
+    font-style: italic;
+
+    margin: 4px 0 0;
+
+  }
+
+  .agenda-item { display: flex; align-items: flex-start; gap: 8px; padding: 5px 0; border-bottom: 1px dotted #ddd; font-size: 14px; }
+
+  .agenda-item input { margin-top: 3px; transform: scale(1.2); }
+
+  .hidden { display: none !important; }
+
+  .badge {
+
+    display: inline-block;
+
+    background: var(--navy);
+
+    color: #fff;
+
+    font-size: 11px;
+
+    padding: 2px 8px;
+
+    border-radius: 10px;
+
+    margin-left: 8px;
+
+    vertical-align: middle;
+
+  }
+
+  .print-btn {
+
+    background: var(--navy);
+
+    color: #fff;
+
+    border: none;
+
+    padding: 9px 16px;
+
+    border-radius: 4px;
+
+    font-size: 14px;
+
+    cursor: pointer;
+
+  }
+
+  .print-btn:hover { background: #16294a; }
+
+  @media print {
+
+    body { background: #fff; padding: 0; }
+
+    .sheet { border: none; padding: 0; }
+
+    .no-print { display: none !important; }
+
+    .controls { background: #fff; border: 1px solid #999; }
+
+  }
+
+</style>
+
+</head>
+
+<body>
+
+<div class="sheet">
+
+ 
+
+  <h1>Pre-Show Production Meeting Checklist</h1>
+
+  <div class="subtitle">West Point Band — A/V Production Planning</div>
+
+ 
+
+  <div class="controls no-print">
+
+    <div class="field">
+
+      <label>Concert Date</label>
+
+      <input type="date" id="concertDate">
+
+    </div>
+
+    <div class="field">
+
+      <label>Concert Time</label>
+
+      <input type="time" id="concertTime" value="19:00">
+
+    </div>
+
+    <div class="field">
+
+      <label>Concert Type</label>
+
+      <select id="concertType">
+
+        <option value="trophypoint">Trophy Point</option>
+
+        <option value="runout">Run-Out</option>
+
+        <option value="inclement">Inclement (Ike Hall)</option>
+
+      </select>
+
+    </div>
+
+    <div class="field">
+
+      <button class="print-btn" onclick="window.print()">Print / Save PDF</button>
+
+    </div>
+
+  </div>
+
+  <div class="location-note" id="locationNote"></div>
+
+ 
+
+  <h2>Prep Timeline <span class="badge" id="typeBadge"></span></h2>
+
+  <p class="note">Offset hours are editable — defaults below are planning estimates. Adjust and they'll recalculate immediately.</p>
+
+  <table class="timeline-table" id="timelineTable">
+
+    <thead>
+
+      <tr><th>Milestone</th><th>Hours Before</th><th>Calculated Time</th><th>Notes</th></tr>
+
+    </thead>
+
+    <tbody id="timelineBody"></tbody>
+
+  </table>
+
+ 
+
+  <h2>Production Meeting Agenda</h2>
+
+  <div id="agendaList"></div>
+
+ 
+
+  <h2>Packout / Equipment Checklist <span class="badge" id="typeBadge2"></span></h2>
+
+  <table id="equipTable">
+
+    <thead>
+
+      <tr>
+
+        <th class="equip-th" colspan="4" id="equipHeader">Equipment List</th>
+
+      </tr>
+
+      <tr>
+
+        <th class="chk-col">✓</th>
+
+        <th class="num-col">#</th>
+
+        <th>Item</th>
+
+        <th>Case / Container</th>
+
+      </tr>
+
+    </thead>
+
+    <tbody id="equipBody"></tbody>
+
+  </table>
+
+  <p class="note" id="equipFootnote"></p>
+
+ 
+
+</div>
+
+ 
+
+<script>
+
+const DATA = {
+
+  trophypoint: {
+
+    label: "Trophy Point",
+
+    location: "Trophy Point, West Point (outdoor — Kara II flown PA)",
+
+    milestones: [
+
+      { name: "A1 / A2 arrive — begin crank tower / PA deployment (outriggers, forks, fly Kara II)", hours: 6, note: "A1 + A2 only, before assistants arrive" },
+
+      { name: "Assistants arrive — full crew signal chain build begins", hours: 4, note: "Catbox drops, mics, DM7 patch, comms" },
+
+      { name: "Monitor world set (A2, stage iPad)", hours: 1.75, note: "Wedge + IEM mixes" },
+
+      { name: "Line check", hours: 1.5, note: "A2 taps stage, A1 confirms FOH" },
+
+      { name: "Soundcheck", hours: 1.0, note: "30-min target, full band" },
+
+      { name: "Downbeat", hours: 0, note: "" },
+
+    ],
+
+    equipment: [
+
+      ["Power Box", "Cube"],
+
+      ["Cable Box", "Gator cable trunk"],
+
+      ["Cat Box", "Pelican"],
+
+      ["Mic Box", "Pelican"],
+
+      ["Mic Stands x2", "Golf/Rolling"],
+
+      ["Stage Rack", "12RU Rolling"],
+
+      ["Amp Rack 1", "4RU SKB"],
+
+      ["Amp Rack 2", "8RU SKB"],
+
+      ["Speaker Cables", "Gator cable trunk"],
+
+      ["Kara II Tops x3", "R&R Rolling"],
+
+      ["SB18 Subs x2", "Rolling Plates"],
+
+      ["LA Hardware Case", "R&R Rolling"],
+
+      ["Kuzar Crank Lifts", "Ground Supports"],
+
+      ["FOH Console", "Rolling Flip"],
+
+      ["FOH A1 Box", "Pelican"],
+
+    ],
+
+    equipFootnote: "Transcribed from your packout list. Note: this lists Kara II Tops x3 — flag if that's a case count vs. cabinets-per-side, since the rigging timeline built separately assumed 4 per side.",
+
+    agenda: [
+
+      "Confirm A1/A2 arrival time and PA deployment scope with both",
+
+      "Confirm assistant arrival time and roles (PA rig side, catbox/mic run)",
+
+      "Weather call deadline set — go/no-go decision point for switching to Inclement",
+
+      "Solidcom M1 bodypacks charged and assigned (A1, A2, NCOIC, spare)",
+
+      "Stage plot / input list confirmed with ensemble (22 mics, 4 wireless, 3 DIs, drum OH)",
+
+      "DVS recording laptop + USB backup (LR) confirmed working",
+
+      "Crank tower base stability checked / hardware staged at tower",
+
+      "Power drop location confirmed with venue",
+
+    ],
+
+  },
+
+  runout: {
+
+    label: "Run-Out",
+
+    location: "Off-site venue (ground-stacked SYVA PA)",
+
+    milestones: [
+
+      { name: "Crew call — load-in complete, active setup begins", hours: 4, note: "Full crew, ground-stack PA (no fly rigging)" },
+
+      { name: "Signal chain build", hours: 3, note: "Cat box, mics, FOH console/A1 box" },
+
+      { name: "Line check", hours: 1.25, note: "" },
+
+      { name: "Soundcheck", hours: 0.75, note: "" },
+
+      { name: "Downbeat", hours: 0, note: "" },
+
+    ],
+
+    equipment: [
+
+      ["Power Box", "Cube"],
+
+      ["Cable Box", "Gator cable trunk"],
+
+      ["Cat Box", "Pelican"],
+
+      ["Mic Box", "Pelican"],
+
+      ["Mic Stands", "Golf/Rolling"],
+
+      ["Stage Rack", "12RU Rolling"],
+
+      ["Amp Rack", "4RU SKB"],
+
+      ["SYVA Lows", "Soft Cases"],
+
+      ["SYVA Tops", "Soft Cases"],
+
+      ["Speaker Cables", "Pelican"],
+
+      ["FOH Cat Reel", "Cable Box"],
+
+      ["FOH Console", "Rolling Flip"],
+
+      ["FOH A1 Box", "Pelican"],
+
+      ["Battery Generators", ""],
+
+    ],
+
+    equipFootnote: "Transcribed from your packout list.",
+
+    agenda: [
+
+      "Confirm venue address, load-in access, and parking with driver/crew",
+
+      "Confirm power source on site — shore power vs. battery generators",
+
+      "Confirm crew call time and vehicle(s) needed for gear",
+
+      "Stage plot / input list confirmed for this venue",
+
+      "Weather contingency discussed if outdoor",
+
+    ],
+
+  },
+
+  inclement: {
+
+    label: "Inclement",
+
+    location: "Ike Hall (indoor — house PA/rig installed)",
+
+    milestones: [
+
+      { name: "Crew call — begin setup", hours: 2, note: "ASSUMPTION — no historical basis, adjust as needed" },
+
+      { name: "Line check", hours: 0.75, note: "" },
+
+      { name: "Soundcheck", hours: 0.5, note: "" },
+
+      { name: "Downbeat", hours: 0, note: "" },
+
+    ],
+
+    equipment: [
+
+      ["Mic Stands", ""],
+
+      ["Mics", ""],
+
+      ["Cables", ""],
+
+      ["Wedges / IEM", ""],
+
+    ],
+
+    equipFootnote: "Everything else is installed at Ike Hall. 8–12 inputs indoors, same number of mixes. No assistants needed for setup.",
+
+    agenda: [
+
+      "Confirm Ike Hall availability and house console/PA status",
+
+      "Confirm 8–12 input count and mix count for this show",
+
+      "No assistants required — confirm A1/A2 only",
+
+      "Confirm indoor stage plot matches reduced input count",
+
+    ],
+
+  }
+
+};
+
+ 
+
+function pad(n) { return n.toString().padStart(2, "0"); }
+
+ 
+
+function computeTime(concertDate, concertTime, hoursBefore) {
+
+  const [h, m] = concertTime.split(":").map(Number);
+
+  const base = new Date(concertDate + "T" + concertTime + ":00");
+
+  const ms = base.getTime() - hoursBefore * 3600 * 1000;
+
+  const d = new Date(ms);
+
+  const dayLabel = d.toDateString() === base.toDateString() ? "" : " (" + d.toLocaleDateString(undefined, {month:"short", day:"numeric"}) + ")";
+
+  return d.toLocaleTimeString(undefined, {hour: "numeric", minute:"2-digit"}) + dayLabel;
+
+}
+
+ 
+
+function render() {
+
+  const dateVal = document.getElementById("concertDate").value || new Date().toISOString().slice(0,10);
+
+  const timeVal = document.getElementById("concertTime").value || "19:00";
+
+  const typeVal = document.getElementById("concertType").value;
+
+  const cfg = DATA[typeVal];
+
+ 
+
+  document.getElementById("locationNote").textContent = "Location: " + cfg.location;
+
+  document.getElementById("typeBadge").textContent = cfg.label;
+
+  document.getElementById("typeBadge2").textContent = cfg.label;
+
+  document.getElementById("equipHeader").textContent = cfg.label + " Equipment List";
+
+  document.getElementById("equipFootnote").textContent = cfg.equipFootnote;
+
+ 
+
+  // Timeline
+
+  const tbody = document.getElementById("timelineBody");
+
+  tbody.innerHTML = "";
+
+  cfg.milestones.forEach((m, i) => {
+
+    const tr = document.createElement("tr");
+
+    tr.innerHTML = `
+
+      <td>${m.name}</td>
+
+      <td><input type="number" step="0.25" class="offset" data-idx="${i}" value="${m.hours}"></td>
+
+      <td class="time" data-timecell="${i}">${m.hours === 0 ? "Downbeat" : "T&minus;" + m.hours}</td>
+
+      <td>${m.note}</td>
+
+    `;
+
+    tbody.appendChild(tr);
+
+  });
+
+  updateTimes(dateVal, timeVal, cfg);
+
+ 
+
+  tbody.querySelectorAll(".offset").forEach(inp => {
+
+    inp.addEventListener("input", () => {
+
+      const idx = inp.dataset.idx;
+
+      cfg.milestones[idx].hours = parseFloat(inp.value) || 0;
+
+      updateTimes(document.getElementById("concertDate").value || dateVal, document.getElementById("concertTime").value, cfg);
+
+    });
+
+  });
+
+ 
+
+  // Agenda
+
+  const agendaEl = document.getElementById("agendaList");
+
+  agendaEl.innerHTML = "";
+
+  cfg.agenda.forEach((item, i) => {
+
+    const div = document.createElement("div");
+
+    div.className = "agenda-item";
+
+    div.innerHTML = `<input type="checkbox" id="agenda${i}"><label for="agenda${i}">${item}</label>`;
+
+    agendaEl.appendChild(div);
+
+  });
+
+ 
+
+  // Equipment
+
+  const ebody = document.getElementById("equipBody");
+
+  ebody.innerHTML = "";
+
+  cfg.equipment.forEach((row, i) => {
+
+    const tr = document.createElement("tr");
+
+    tr.innerHTML = `
+
+      <td class="chk-col"><input type="checkbox" id="equip${i}"></td>
+
+      <td class="num-col">${i+1}</td>
+
+      <td>${row[0]}</td>
+
+      <td>${row[1]}</td>
+
+    `;
+
+    ebody.appendChild(tr);
+
+  });
+
+}
+
+ 
+
+function updateTimes(dateVal, timeVal, cfg) {
+
+  cfg.milestones.forEach((m, i) => {
+
+    const cell = document.querySelector(`[data-timecell="${i}"]`);
+
+    if (cell) cell.textContent = m.hours === 0 ? "Downbeat (" + timeVal + ")" : computeTime(dateVal, timeVal, m.hours);
+
+  });
+
+}
+
+ 
+
+["concertDate","concertTime","concertType"].forEach(id => {
+
+  document.getElementById(id).addEventListener("input", render);
+
+});
+
+ 
+
+if (!document.getElementById("concertDate").value) {
+
+  document.getElementById("concertDate").value = new Date().toISOString().slice(0,10);
+
+}
+
+ 
+
+render();
+
+</script>
+
+</body>
+
+</html>
+
+ 
+
+
+
+
